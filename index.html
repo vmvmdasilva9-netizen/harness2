@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clima & Previsão</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%235d7cf6%22/><path d=%22M9 20h14a5 5 0 0 0 0-10 7 7 0 0 0-13 2 4 4 0 0 0-1 8Z%22 fill=%22white%22/></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Clima">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7.2 16.8h10.2a4.1 4.1 0 0 0 .7-8.1A6.1 6.1 0 0 0 6.7 7a4.9 4.9 0 0 0 .5 9.8Z"/><path d="M9.4 19.8h6.1"/></svg>
+          </span>
+          <span>Clima</span>
+        </a>
+
+        <button class="location-button" id="locationButton" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.2 6-11A6 6 0 0 0 6 10c0 5.8 6 11 6 11Z"/><circle cx="12" cy="10" r="2"/></svg>
+          <span>Minha localização</span>
+        </button>
+
+        <nav class="nav" aria-label="Cidades">
+          <button class="nav-item active" type="button" data-city="São Paulo">
+            <span class="nav-icon weather-sun" aria-hidden="true"></span>
+            <span><strong>São Paulo</strong><small>Ensolarado</small></span>
+            <b id="sideTempSp">28°</b>
+          </button>
+          <button class="nav-item" type="button" data-city="Rio de Janeiro">
+            <span class="nav-icon weather-cloud" aria-hidden="true"></span>
+            <span><strong>Rio de Janeiro</strong><small>Parcialmente nublado</small></span>
+            <b id="sideTempRj">30°</b>
+          </button>
+          <button class="nav-item" type="button" data-city="Curitiba">
+            <span class="nav-icon weather-rain" aria-hidden="true"></span>
+            <span><strong>Curitiba</strong><small>Chuva leve</small></span>
+            <b id="sideTempCt">21°</b>
+          </button>
+        </nav>
+
+        <button class="add-city" id="addCity" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Adicionar cidade
+        </button>
+      </aside>
+
+      <section class="content">
+        <header class="topbar">
+          <form class="search" id="searchForm" role="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+            <input id="searchInput" type="search" placeholder="Buscar cidade..." autocomplete="off" />
+          </form>
+          <button class="units" id="unitsButton" type="button" aria-label="Alterar unidade">
+            <span id="unitLabel">°C</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg>
+          </button>
+        </header>
+
+        <div class="weather-grid">
+          <section class="main-card">
+            <div class="main-card-top">
+              <div>
+                <p class="eyebrow" id="dateLabel">Segunda-feira, 21 de dezembro</p>
+                <h1 id="cityName">São Paulo</h1>
+              </div>
+              <span class="live-pill"><i></i> Agora</span>
+            </div>
+
+            <div class="current-weather">
+              <div class="current-icon" id="currentIcon" aria-hidden="true">
+                <div class="sun"></div>
+              </div>
+              <div class="temperature">
+                <strong id="currentTemp">28°</strong>
+                <span id="condition">Ensolarado</span>
+              </div>
+            </div>
+
+            <div class="metrics">
+              <div class="metric">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11"/><circle cx="12" cy="17" r="4"/><path d="M9 6h6"/></svg>
+                <span><small>Sensação</small><b id="feelsLike">30°</b></span>
+              </div>
+              <div class="metric">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3S6 10 6 15a6 6 0 0 0 12 0c0-5-6-12-6-12Z"/><path d="M9 16c.5 1.7 1.5 2.5 3 2.5"/></svg>
+                <span><small>Umidade</small><b id="humidity">58%</b></span>
+              </div>
+              <div class="metric">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg>
+                <span><small>Vento</small><b id="wind">14 km/h</b></span>
+              </div>
+            </div>
+          </section>
+
+          <aside class="details-card">
+            <h2>Detalhes</h2>
+            <div class="detail-row">
+              <span>Nascer do sol</span><b id="sunrise">05:54</b>
+            </div>
+            <div class="detail-row">
+              <span>Pôr do sol</span><b id="sunset">19:18</b>
+            </div>
+            <div class="detail-row">
+              <span>Índice UV</span><b id="uv">7 Alto</b>
+            </div>
+            <div class="detail-row">
+              <span>Pressão</span><b id="pressure">1014 hPa</b>
+            </div>
+            <div class="detail-row">
+              <span>Visibilidade</span><b id="visibility">10 km</b>
+            </div>
+            <div class="detail-row">
+              <span>Chance de chuva</span><b id="rainChance">12%</b>
+            </div>
+          </aside>
+        </div>
+
+        <section class="hourly-section">
+          <div class="section-heading">
+            <h2>Previsão por hora</h2>
+            <button type="button" id="next24">Próximas 24h</button>
+          </div>
+          <div class="hourly-list" id="hourlyList"></div>
+        </section>
+
+        <section class="forecast-section">
+          <div class="section-heading">
+            <h2>Próximos dias</h2>
+          </div>
+          <div class="forecast-list" id="forecastList"></div>
+        </section>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
